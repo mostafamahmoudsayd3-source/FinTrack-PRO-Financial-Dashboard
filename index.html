@@ -1,0 +1,263 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FinTrack PRO | Financial Dashboard</title>
+
+    <link rel="stylesheet" href="styel.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="logo">
+            <div class="logo-icon">
+                <i data-lucide="activity"></i>
+            </div>
+
+            <div>
+                <h2>FinTrack</h2>
+                <span>PRO TERMINAL</span>
+            </div>
+        </div>
+
+        <div class="menu-label">WORKSPACE</div>
+
+        <nav class="navigation">
+            <a href="#" class="nav-link active" data-page="dashboard">
+                <i data-lucide="layout-dashboard"></i>
+                Dashboard
+            </a>
+
+            <a href="#" class="nav-link" data-page="markets">
+                <i data-lucide="chart-candlestick"></i>
+                Markets
+            </a>
+
+            <a href="#" class="nav-link" data-page="analytics">
+                <i data-lucide="chart-no-axes-combined"></i>
+                Analytics
+            </a>
+
+            <a href="#" class="nav-link" data-page="portfolio">
+                <i data-lucide="wallet"></i>
+                Portfolio
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="menu-label">GENERAL</div>
+
+            <a href="#" class="nav-link">
+                <i data-lucide="settings"></i>
+                Settings
+            </a>
+
+            <a href="#" class="nav-link">
+                <i data-lucide="circle-help"></i>
+                Help Center
+            </a>
+
+            <div class="profile">
+                <div class="avatar">FM</div>
+                <div>
+                    <strong>Financial User</strong>
+                    <span>Free Account</span>
+                </div>
+            </div>
+        </div>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <header class="header">
+
+            <div class="header-title">
+                <button class="mobile-menu" id="menuBtn">
+                    <i data-lucide="menu"></i>
+                </button>
+
+                <div>
+                    <h2>Market Overview</h2>
+                    <p>Welcome to your financial terminal</p>
+                </div>
+            </div>
+
+            <div class="header-actions">
+
+                <div class="search-box">
+                    <i data-lucide="search"></i>
+                    <input type="text" placeholder="Search markets...">
+                </div>
+
+                <button class="icon-btn">
+                    <i data-lucide="bell"></i>
+                </button>
+
+                <div class="avatar">FM</div>
+
+            </div>
+
+        </header>
+
+        <section class="dashboard-content">
+
+            <div class="welcome-section">
+                <div>
+                    <h1>Financial Dashboard</h1>
+                    <p>Monitor your financial performance in real time.</p>
+                </div>
+
+                <button class="refresh-btn" id="refreshBtn">
+                    <i data-lucide="refresh-cw"></i>
+                    Refresh Data
+                </button>
+            </div>
+
+            <!-- Statistics -->
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <span>Total Market Cap</span>
+                        <i data-lucide="globe"></i>
+                    </div>
+
+                    <h2 id="marketCap">$2.45T</h2>
+
+                    <span class="positive">
+                        <i data-lucide="trending-up"></i>
+                        +2.45% Today
+                    </span>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <span>Bitcoin Price</span>
+                        <i data-lucide="bitcoin"></i>
+                    </div>
+
+                    <h2 id="bitcoinPrice">$67,450</h2>
+
+                    <span class="positive" id="bitcoinChange">
+                        +2.45% Today
+                    </span>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <span>24H Trading Volume</span>
+                        <i data-lucide="bar-chart-3"></i>
+                    </div>
+
+                    <h2>$85.6B</h2>
+
+                    <span class="positive">+5.32% Today</span>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <span>Active Assets</span>
+                        <i data-lucide="layers"></i>
+                    </div>
+
+                    <h2 id="assetCount">8</h2>
+
+                    <span class="neutral">Tracked Assets</span>
+                </div>
+
+            </div>
+
+            <!-- Chart -->
+            <div class="chart-card">
+
+                <div class="chart-header">
+                    <div>
+                        <h3>Market Performance</h3>
+                        <p>Bitcoin price simulation</p>
+                    </div>
+
+                    <div class="chart-controls">
+                        <button class="active">1H</button>
+                        <button>24H</button>
+                        <button>7D</button>
+                        <button>1M</button>
+                    </div>
+                </div>
+
+                <div class="chart-container">
+                    <canvas id="marketChart"></canvas>
+                </div>
+
+            </div>
+
+            <!-- Market Table -->
+            <div class="market-card">
+
+                <div class="market-header">
+                    <div>
+                        <h3>Top Cryptocurrencies</h3>
+                        <p>Live simulated market data</p>
+                    </div>
+
+                    <div class="table-search">
+                        <i data-lucide="search"></i>
+                        <input
+                            type="text"
+                            id="coinSearch"
+                            placeholder="Search assets..."
+                        >
+                    </div>
+                </div>
+
+                <div class="table-container">
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Asset</th>
+                                <th>Price</th>
+                                <th>24H Change</th>
+                                <th>Market Cap</th>
+                                <th>Volume</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="marketTable"></tbody>
+                    </table>
+
+                </div>
+
+            </div>
+
+            <footer>
+                FinTrack PRO © 2026
+                <span>All market values are simulated.</span>
+            </footer>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
